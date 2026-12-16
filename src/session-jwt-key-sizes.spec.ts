@@ -98,8 +98,7 @@ describe('verifyAccessToken with RSA keys of 2048, 3072 and 4096 bits', () => {
   });
 
   it('rejects a token whose key is not in the JWKS', async () => {
-    const { privateKey } = await generateKeyPair('RS256', { modulusLength: 3072 });
-    const token = await signUserToken({ kid: 'kid-not-in-jwks', privateKey, jwk: {} });
+    const token = await signUserToken({ ...rsaSizeKeys.get(3072)!, kid: 'kid-not-in-jwks' });
 
     await expect(verifyAccessToken(token)).resolves.toBe(false);
   });
